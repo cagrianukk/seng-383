@@ -29,7 +29,8 @@ async function weeklyCounts(page) {
 test('uzman görev atar, çocuk tamamlar, uzman durumu ve haftalık oranı görür', async ({ browser }) => {
   const specialistPage = await (await browser.newContext()).newPage();
   const childPage = await (await browser.newContext()).newPage();
-  const title = 'E2E: Hayvan resmi çiz';
+  // CI'da yeniden denemede veritabanı sıfırlanmıyor; benzersiz başlık aynı görevin iki kez bulunmasını önler.
+  const title = `E2E: Hayvan resmi çiz ${Date.now()}`;
 
   await login(specialistPage, 'specialist@example.com', 'Specialist123!');
   const before = await weeklyCounts(specialistPage);
