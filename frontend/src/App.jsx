@@ -6,6 +6,7 @@ import LinkedSpecialistsPage from './pages/LinkedSpecialistsPage'
 import ChildListPage from './pages/ChildListPage'
 import TasksPage from './pages/TasksPage'
 import ChildTasksPage from './pages/ChildTasksPage'
+import EntriesPage from './pages/EntriesPage'
 import WeeklyView from './pages/WeeklyView'
 import StatsPanel from './pages/StatsPanel'
 import DocumentsPage from './pages/DocumentsPage'
@@ -83,6 +84,14 @@ export default function App() {
             element={
               <ProtectedRoute user={user} roles={['parent', 'specialist']}>
                 <TasksPage user={user} />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="entries"
+            element={
+              <ProtectedRoute user={user} roles={['parent', 'specialist']}>
+                <EntriesPage user={user} />
               </ProtectedRoute>
             }
           />
