@@ -50,6 +50,17 @@ db.exec(`
     status      TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'done')),
     assigned_by INTEGER NOT NULL REFERENCES USER(id)
   );
+
+  CREATE TABLE IF NOT EXISTS DOCUMENT (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    child_id    INTEGER NOT NULL REFERENCES CHILD(id) ON DELETE CASCADE,
+    file_name   TEXT NOT NULL,
+    file_type   TEXT NOT NULL,
+    stored_name TEXT NOT NULL UNIQUE,
+    size        INTEGER NOT NULL,
+    uploaded_by INTEGER NOT NULL REFERENCES USER(id),
+    uploaded_at TEXT NOT NULL
+  );
 `);
 
 module.exports = db;
