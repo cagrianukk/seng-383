@@ -2,7 +2,7 @@ process.env.DB_FILE = ':memory:';
 process.env.JWT_SECRET = 'test-secret';
 
 const db = require('../src/db');
-const { seed, dayOfThisWeek, DEMO_EVENTS, DEMO_TASKS } = require('../src/seed');
+const { seed, dayOfThisWeek, DEMO_EVENTS, DEMO_TASKS, DEMO_ENTRIES } = require('../src/seed');
 
 describe('dayOfThisWeek', () => {
   test('haftayı pazartesiden başlatır (FR-M7-01)', () => {
@@ -39,10 +39,24 @@ describe('seed (TRI-34)', () => {
     expect(new Set(tasks.map((t) => t.area)).size).toBeGreaterThan(1);
   });
 
+  test('demo uzmanın bu haftaki notlarını ekler (TRI-37)', () => {
+    const entries = db
+      .prepare('SELECT entry_date, specialist_id, edited FROM ENTRY ORDER BY entry_date')
+      .all();
+    const specialistId = db.prepare("SELECT id FROM USER WHERE email = 'specialist@example.com'").get().id;
+    expect(entries).toHaveLength(DEMO_ENTRIES.length);
+    for (const e of entries) {
+      expect(e.entry_date >= dayOfThisWeek(0) && e.entry_date <= dayOfThisWeek(6)).toBe(true);
+      expect(e.specialist_id).toBe(specialistId);
+      expect(e.edited).toBe(0);
+    }
+  });
+
   test('tekrar çalışınca kayıtları çoğaltmaz', () => {
     seed();
     expect(db.prepare('SELECT COUNT(*) AS n FROM EVENT').get().n).toBe(DEMO_EVENTS.length);
     expect(db.prepare('SELECT COUNT(*) AS n FROM TASK').get().n).toBe(DEMO_TASKS.length);
+    expect(db.prepare('SELECT COUNT(*) AS n FROM ENTRY').get().n).toBe(DEMO_ENTRIES.length);
   });
 
   test('TASK.status sadece open veya done olabilir', () => {
