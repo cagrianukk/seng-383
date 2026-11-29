@@ -50,6 +50,16 @@ describe('Layout – rol bazlı menü (FR-M1-03)', () => {
     expect(screen.getByRole('link', { name: 'Görevler' })).toBeInTheDocument()
   })
 
+  test('veli ve uzman "Notlar" menüsünü görür, çocuk görmez (FR-M5-03)', () => {
+    for (const user of [parent, specialist]) {
+      const { unmount } = renderAt('/', user)
+      expect(screen.getByRole('link', { name: 'Notlar' })).toHaveAttribute('href', '/entries')
+      unmount()
+    }
+    renderAt('/', child)
+    expect(screen.queryByRole('link', { name: 'Notlar' })).not.toBeInTheDocument()
+  })
+
   test('çocuk "Görevler" (atama) menüsünü görmez', () => {
     renderAt('/', child)
     expect(screen.queryByRole('link', { name: 'Görevler' })).not.toBeInTheDocument()
@@ -69,6 +79,16 @@ describe('Layout – rol bazlı menü (FR-M1-03)', () => {
       expect(screen.getByRole('link', { name: 'Takvim' })).toHaveAttribute('href', '/schedule')
       unmount()
     }
+  })
+
+  test('veli ve uzman "İstatistik" menüsünü görür, çocuk görmez (FR-M7-01)', () => {
+    for (const user of [parent, specialist]) {
+      const { unmount } = renderAt('/', user)
+      expect(screen.getByRole('link', { name: 'İstatistik' })).toHaveAttribute('href', '/stats')
+      unmount()
+    }
+    renderAt('/', child)
+    expect(screen.queryByRole('link', { name: 'İstatistik' })).not.toBeInTheDocument()
   })
 
   test('Çıkış butonu onLogout çağırır', () => {
