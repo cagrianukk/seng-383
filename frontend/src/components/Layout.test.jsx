@@ -91,6 +91,16 @@ describe('Layout – rol bazlı menü (FR-M1-03)', () => {
     expect(screen.queryByRole('link', { name: 'İstatistik' })).not.toBeInTheDocument()
   })
 
+  test('veli ve uzman "Dokümanlar" menüsünü görür, çocuk görmez (FR-M6-05)', () => {
+    for (const user of [parent, specialist]) {
+      const { unmount } = renderAt('/', user)
+      expect(screen.getByRole('link', { name: 'Dokümanlar' })).toHaveAttribute('href', '/documents')
+      unmount()
+    }
+    renderAt('/', child)
+    expect(screen.queryByRole('link', { name: 'Dokümanlar' })).not.toBeInTheDocument()
+  })
+
   test('Çıkış butonu onLogout çağırır', () => {
     const onLogout = vi.fn()
     renderAt('/', parent, onLogout)

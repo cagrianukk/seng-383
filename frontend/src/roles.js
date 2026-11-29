@@ -33,6 +33,7 @@ export const NAV_ITEMS = {
     { to: '/entries', label: 'Notlar' },
     { to: '/schedule', label: 'Takvim' },
     { to: '/stats', label: 'İstatistik' },
+    { to: '/documents', label: 'Dokümanlar' },
   ],
   specialist: [
     { to: '/', label: 'Ana sayfa' },
@@ -41,6 +42,7 @@ export const NAV_ITEMS = {
     { to: '/entries', label: 'Notlar' },
     { to: '/schedule', label: 'Takvim' },
     { to: '/stats', label: 'İstatistik' },
+    { to: '/documents', label: 'Dokümanlar' },
   ],
   child: [
     { to: '/', label: 'Ana sayfa' },
