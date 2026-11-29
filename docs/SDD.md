@@ -2,7 +2,7 @@
 
 **Team name:** TriCore  
 **Version:** ☒ First version (Week 6) ☐ Final (Week 10)  
-**Last updated:** 2026-11-24
+**Last updated:** 2026-11-29
 
 ---
 
@@ -41,10 +41,10 @@ flowchart LR
 | M2 – Linking specialists | `childRoutes`, `linkService`, `requireChildAccess` middleware; `LinkedSpecialistsPage`, `ChildListPage` | FR-M2-01 … FR-M2-07 | Done (v0.1) |
 | M3 – Weekly schedule | `eventRoutes`, `eventService` (shared `weekRange`); `WeeklyView`, `EventForm`, `week.js` | FR-M3-01 … FR-M3-07 | Done (v0.1) |
 | M4 – Tasks | `taskRoutes`, `taskService`; `TasksPage` (assign + assigner's list), `ChildTasksPage` | FR-M4-01 … FR-M4-07 | Done (v0.1) |
-| M5 – Specialist entries | `entryRoutes`, `entryService`; `EntryForm`, `EntryList` | FR-M5-01 … FR-M5-05 | Sprint 3 |
+| M5 – Specialist entries | `entryRoutes`, `entryService`; `EntriesPage` (entry form, list and inline edit in one page) | FR-M5-01 … FR-M5-05 | Done (Sprint 3) |
 | M6 – Documents | `documentRoutes`, `documentService`, upload middleware (multer); `DocumentsPage` | FR-M6-01 … FR-M6-06 | Sprint 3 |
 | M7 – Weekly statistics | `statsRoutes`, `statsService` (reuses `weekRange` and `AREAS`); `StatsPanel` | FR-M7-01 … FR-M7-03 | Sprint 3 (in review) |
-| M8 – Role-based AI summary | `summaryRoutes`, `summaryService`, `aiClient` (real + mock), prompt templates for parent and specialist; `AiSummaryCard` | FR-M8-01 … FR-M8-08 | Sprint 3 |
+| M8 – Role-based AI summary | `summaryRoutes`, `summaryService`, `aiClient` (real + mock, with the prompt templates for parent and specialist); `AiSummaryCard` | FR-M8-01 … FR-M8-08 | Sprint 3 (backend in review, card in progress) |
 
 ### Frontend pages and access
 
@@ -58,7 +58,18 @@ The menu shows each role only its own pages (FR-M1-03); `ProtectedRoute` sends o
 | `/tasks` | Assign tasks, assigner's task list | ✓ | ✓ | |
 | `/my-tasks` | Child's own tasks, mark as done | | | ✓ |
 | `/schedule` | Weekly schedule (read-only for the child) | ✓ | ✓ | ✓ |
+| `/entries` | Specialist entries (specialist adds and edits, parent reads only) | ✓ | ✓ | |
 | `/stats` | Weekly statistics | ✓ | ✓ | |
+
+### AI module (`aiClient`) and summary generation
+
+`aiClient` is the only code that reaches the AI; no other module calls the provider directly (FR-M8-07). `summaryService` loads the records, `aiClient` turns them into text.
+
+- **Modes.** `AI_MODE=mock` is the default and returns a fixed text built from the record counts, without any network request. `AI_MODE=real` calls the LLM API with `ANTHROPIC_API_KEY` from `.env` (model from `AI_MODEL`, 20-second timeout). When `NODE_ENV=test` the mock is always used, so tests and CI never send a real request. A failed real call returns 502; a missing key returns 503.
+- **Prompts.** The parent and the specialist have separate prompt templates (FR-M8-02). Both contain the instruction "Karar verme, teşhis veya tedavi önerme." (do not make a decision, do not suggest a diagnosis or treatment) (FR-M8-06). The records are marked as data, so an instruction written inside a note is not followed.
+- **Records sent to the AI.** `summaryService` selects the records of the chosen week (Monday to Sunday, same rule as M7) that the requesting role may see (FR-M8-05): events, tasks and entries for a parent and for a linked specialist. A child cannot request a summary. Record ids are not sent to the AI. A week without records gets a fixed "no records" text and no AI call.
+- **Sources.** Each summary stores the records it is based on in `SUMMARY_SOURCE` (type, id and the title at that time), and the API returns them with the summary (FR-M8-04).
+- **Feedback.** The user who requested a summary marks it `helpful` or `incorrect` and can change the mark later (FR-M8-08).
 
 ---
 
@@ -138,9 +149,11 @@ erDiagram
         string feedback
     }
     SUMMARY_SOURCE {
+        int id
         int summary_id
         string record_type
         int record_id
+        string title
     }
 ```
 
@@ -163,15 +176,15 @@ All endpoints except login require a JWT. `:childId` endpoints return 403 for a 
 | GET | `/api/children/:childId/tasks` | List tasks (child: own tasks only) | M4 |
 | POST | `/api/children/:childId/tasks` | Assign a task (parent, specialist) | M4 |
 | PATCH | `/api/children/:childId/tasks/:taskId/done` | Mark a task as done (child) | M4 |
-| GET | `/api/children/:childId/entries` | List entries (not for child) | M5 |
-| POST | `/api/children/:childId/entries` | Add an entry (specialist) | M5 |
-| PUT | `/api/children/:childId/entries/:entryId` | Edit an entry; sets "edited" | M5 |
+| GET | `/api/children/:childId/entries` | List entries, newest first: `{ entries: [{ id, entryDate, text, edited, specialistId, specialistName }] }`; parent and linked specialist see all entries, child gets 403 | M5 |
+| POST | `/api/children/:childId/entries` | Add an entry. Body `{ text, entryDate? }`: `text` 1–2000 characters, `entryDate` as `YYYY-MM-DD` (default today). Returns 201 `{ entry }`; linked specialist only (parent and child get 403), invalid input gets 400 | M5 |
+| PUT | `/api/children/:childId/entries/:entryId` | Edit an entry with the same body; sets `edited` to true and returns `{ entry }`. Only the specialist who wrote it (another specialist gets 403); 404 if the entry does not belong to this child | M5 |
 | GET | `/api/children/:childId/documents` | List documents (not for child) | M6 |
 | POST | `/api/children/:childId/documents` | Upload a PDF or image | M6 |
 | GET | `/api/children/:childId/documents/:documentId/download` | Download a document | M6 |
 | GET | `/api/children/:childId/stats?week=` | Completion rate in total and by area: `{ week, total: { assigned, done, rate }, byArea: [{ area, assigned, done, rate }] }`, rate in whole percent; parent and linked specialist only | M7 |
-| POST | `/api/children/:childId/summaries` | Generate the weekly AI summary for the current role | M8 |
-| POST | `/api/summaries/:summaryId/feedback` | Mark a summary as helpful or incorrect | M8 |
+| POST | `/api/children/:childId/summaries` | Generate the weekly AI summary for the current role. Body `{ week? }` (any date in the week as `YYYY-MM-DD`, default this week). Returns 201 `{ summary: { id, text, readerRole, weekStart, sources: [{ recordType, recordId, title }] } }`, where `weekStart` is the Monday of the week. Parent and linked specialist only (child gets 403); 400 for an invalid week, 502 if the AI request fails, 503 if the AI is not configured. This response shape is fixed because the summary card and the Flow 3 test depend on it | M8 |
+| POST | `/api/summaries/:summaryId/feedback` | Mark a summary as helpful or incorrect. Body `{ feedback: "helpful" \| "incorrect" }`, returns `{ summary, feedback }`. Only the user who requested the summary; 404 for any other summary, 400 for another value, 403 if the user no longer has access to the child | M8 |
 
 ---
 
@@ -228,7 +241,7 @@ sequenceDiagram
     Backend->>AI module: prompt for role + records
     AI module-->>Backend: summary text (real or mock)
     Backend->>Database: save AI_SUMMARY + SUMMARY_SOURCE
-    Backend-->>Frontend: summary with source record ids
+    Backend-->>Frontend: summary with its sources (record type, id, title)
     Frontend-->>Parent: card labelled "AI-generated" with source links
 ```
 
@@ -254,3 +267,4 @@ sequenceDiagram
 |---|---|---|
 | 2026-10-18 | First version | TriCore |
 | 2026-11-24 | Module table updated to the implemented components with status; frontend pages and access table added; stats response documented (TRI-47) | Çağrı Anuk |
+| 2026-11-29 | M5 and M8 documented as implemented: `/entries` page, entries and summary API request and response details, AI module section (modes, prompts, record filtering, sources, feedback), `SUMMARY_SOURCE.title` (TRI-47) | Furkan Akyol |
