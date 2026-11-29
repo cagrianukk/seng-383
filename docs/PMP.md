@@ -13,6 +13,17 @@
 | PMP-5 | Progress review: final (v1.0) | Final evaluation |
 | PMP-6 | Retrospective | Final evaluation |
 
+**Mapping to the course schedule.** The course schedule of 29 November 2026 numbers the PMP submissions by week, one ahead of the sections in this template. Each submission is covered by the section below:
+
+| Course schedule | Week | Section in this file |
+|---|---|---|
+| PMP-1 | 4–5 | PMP-1 – Project and team |
+| PMP-2 | 6 | PMP-2 – Plan |
+| PMP-3 | 7 | PMP-3, draft of 14 November (progress during Sprint 2) |
+| PMP-4 | 8 | PMP-3 – Progress review: mid-term (v0.1), final of 15 November |
+| PMP-5 | 10 | PMP-4 – Progress review: v0.2 |
+| PMP-6 | 11 | PMP-5 – Progress review: final (v1.0), first version; PMP-6 – Retrospective follows at the final evaluation |
+
 ---
 
 ## PMP-1. Project and Team
