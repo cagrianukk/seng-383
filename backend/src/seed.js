@@ -31,6 +31,12 @@ const DEMO_TASKS = [
   [3, 'Duygu kartlarıyla oyna', 'Kartlardaki 5 duyguyu adlandır.', 'social', 'open', 'specialist@example.com'],
   [5, 'Lego ile kule yap', 'En az 10 parçalı bir kule yap.', 'motor', 'open', 'parent@example.com'],
 ];
+// M5: Demo Uzman'ın bu haftaki gözlem notları (M8 özeti ve Flow 3 için). [gün, metin]
+const DEMO_ENTRIES = [
+  [0, 'Seans boyunca göz teması kurdu ve sorulara kısa cümlelerle cevap verdi.'],
+  [2, 'Grup oyununda sırasını bekledi, bir kez arkadaşına oyuncağını verdi.'],
+  [4, 'Duygu kartlarından üçünü doğru adlandırdı; dördüncüde yardım istedi.'],
+];
 
 // Demo Çocuk, Demo Veli'nin çocuğu. Demo Uzman psikolog olarak bağlı,
 // Demo Öğretmen bağlı değil (uzman bağlama akışını denemek için).
@@ -79,16 +85,26 @@ function seed() {
         insertTask.run(child.id, title, description, area, dayOfThisWeek(day), status, idOf(by));
       }
     }
+
+    const hasEntries = db.prepare('SELECT 1 FROM ENTRY WHERE child_id = ?').get(child.id);
+    if (!hasEntries) {
+      const insertEntry = db.prepare(
+        'INSERT INTO ENTRY (child_id, specialist_id, entry_date, text) VALUES (?, ?, ?, ?)'
+      );
+      for (const [day, text] of DEMO_ENTRIES) {
+        insertEntry.run(child.id, idOf('specialist@example.com'), dayOfThisWeek(day), text);
+      }
+    }
   });
   run();
   return DEMO_USERS.length;
 }
 
-module.exports = { seed, dayOfThisWeek, DEMO_USERS, DEMO_EVENTS, DEMO_TASKS };
+module.exports = { seed, dayOfThisWeek, DEMO_USERS, DEMO_EVENTS, DEMO_TASKS, DEMO_ENTRIES };
 
 if (require.main === module) {
   seed();
   console.log(
-    `${DEMO_USERS.length} demo kullanıcı, 1 demo çocuk, ${DEMO_EVENTS.length} etkinlik ve ${DEMO_TASKS.length} görev eklendi (zaten varsa atlandı).`
+    `${DEMO_USERS.length} demo kullanıcı, 1 demo çocuk, ${DEMO_EVENTS.length} etkinlik, ${DEMO_TASKS.length} görev ve ${DEMO_ENTRIES.length} uzman notu eklendi (zaten varsa atlandı).`
   );
 }
