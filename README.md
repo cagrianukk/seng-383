@@ -46,6 +46,8 @@ npm run dev
 
 The API runs at http://localhost:3001.
 
+**AI summary mode:** `AI_MODE=mock` (the default in `.env.example`) returns a deterministic text and makes no network call, so you need no API key. To try the real AI, set `AI_MODE=real` and add `ANTHROPIC_API_KEY` (optionally `AI_MODEL`) to `backend/.env`. Tests and CI always use mock mode, even if `AI_MODE=real` is set.
+
 **2. Frontend** (in a second terminal)
 
 ```bash
