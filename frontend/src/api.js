@@ -38,20 +38,26 @@ export async function getMe(token) {
 }
 
 // Token'ı localStorage'dan alıp istek atar; hata olursa backend'in mesajıyla Error fırlatır.
-async function authFetch(path, { method = 'GET', body } = {}) {
+async function authRequest(path, { method = 'GET', body } = {}) {
   const headers = { Authorization: `Bearer ${localStorage.getItem(TOKEN_KEY)}` }
-  if (body !== undefined) headers['Content-Type'] = 'application/json'
+  const isForm = body instanceof FormData
+  if (body !== undefined && !isForm) headers['Content-Type'] = 'application/json'
 
   const res = await fetch(path, {
     method,
     headers,
-    body: body === undefined ? undefined : JSON.stringify(body),
+    body: body === undefined || isForm ? body : JSON.stringify(body),
   })
 
   if (res.status === 401) {
     localStorage.removeItem(TOKEN_KEY)
     window.dispatchEvent(new Event(SESSION_EXPIRED_EVENT))
   }
+  return res
+}
+
+async function authFetch(path, options) {
+  const res = await authRequest(path, options)
 
   if (res.status === 204) return null
   const data = await res.json().catch(() => ({}))
@@ -117,6 +123,26 @@ export async function createEvent(childId, event) {
     body: event,
   })
   return data.event
+}
+
+export async function getDocuments(childId) {
+  const data = await authFetch(`/api/children/${childId}/documents`)
+  return data.documents
+}
+
+export async function uploadDocument(childId, file) {
+  const body = new FormData()
+  body.append('file', file)
+  const data = await authFetch(`/api/children/${childId}/documents`, { method: 'POST', body })
+  return data.document
+}
+
+export async function downloadDocument(childId, documentId) {
+  const res = await authRequest(`/api/children/${childId}/documents/${documentId}/download`)
+  if (!res.ok) {
+    throw new Error('Doküman indirilemedi')
+  }
+  return res.blob()
 }
 
 // M7 – Haftalık istatistik: { week, total: { assigned, done, rate }, byArea: [...] }
