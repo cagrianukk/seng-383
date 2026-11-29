@@ -50,6 +50,16 @@ db.exec(`
     status      TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'done')),
     assigned_by INTEGER NOT NULL REFERENCES USER(id)
   );
+
+  -- M5: entry_date 'YYYY-MM-DD'; edited 0 → 1 olur, bir kez düzenlenen not geri dönmez (FR-M5-02)
+  CREATE TABLE IF NOT EXISTS ENTRY (
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    child_id      INTEGER NOT NULL REFERENCES CHILD(id) ON DELETE CASCADE,
+    specialist_id INTEGER NOT NULL REFERENCES USER(id),
+    entry_date    TEXT NOT NULL,
+    text          TEXT NOT NULL,
+    edited        INTEGER NOT NULL DEFAULT 0 CHECK (edited IN (0, 1))
+  );
 `);
 
 module.exports = db;

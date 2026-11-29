@@ -119,6 +119,31 @@ export async function createEvent(childId, event) {
   return data.event
 }
 
+// M5 – Uzman notları. Not: { id, entryDate, text, edited, specialistId, specialistName }.
+// Çocuk hesabı bu uçlara erişemez (403); notları sadece veli ve bağlı uzman görür.
+export async function getEntries(childId) {
+  const data = await authFetch(`/api/children/${childId}/entries`)
+  return data.entries
+}
+
+// entry: { text, entryDate } (entryDate 'YYYY-MM-DD'); sadece bağlı uzman ekler (FR-M5-01)
+export async function createEntry(childId, entry) {
+  const data = await authFetch(`/api/children/${childId}/entries`, {
+    method: 'POST',
+    body: entry,
+  })
+  return data.entry
+}
+
+// Notu yazan uzman düzenler; backend notu "edited" yapar (FR-M5-02)
+export async function updateEntry(childId, entryId, entry) {
+  const data = await authFetch(`/api/children/${childId}/entries/${entryId}`, {
+    method: 'PUT',
+    body: entry,
+  })
+  return data.entry
+}
+
 // M7 – Haftalık istatistik: { week, total: { assigned, done, rate }, byArea: [...] }
 export async function getStats(childId, week) {
   return authFetch(`/api/children/${childId}/stats?week=${week}`)
