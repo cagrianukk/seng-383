@@ -284,3 +284,31 @@ button.secondary {
   display: flex;
   gap: 8px;
 }
+
+.ai-summary {
+  margin-top: 24px;
+  padding-top: 8px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.ai-summary-body h3 {
+  margin: 16px 0 4px;
+  font-size: 1rem;
+}
+
+.ai-summary-text {
+  white-space: pre-wrap;
+}
+
+.badge.ai {
+  background: #ede9fe;
+  color: #5b21b6;
+}
+
+.ai-feedback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { getChildren, getStats } from '../api'
 import { AREA_LABELS } from '../roles'
 import { addDays, formatDate, mondayOf, today } from '../week'
+import AiSummaryCard from '../components/AiSummaryCard'
 
 function RateBar({ label, assigned, done, rate }) {
   return (
@@ -131,6 +132,8 @@ export default function StatsPanel() {
           ))}
         </>
       )}
+
+      {childId !== null && <AiSummaryCard key={`${childId}-${week}`} childId={childId} week={week} />}
     </section>
   )
 }

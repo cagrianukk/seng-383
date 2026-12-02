@@ -174,3 +174,19 @@ export async function downloadDocument(childId, documentId) {
 export async function getStats(childId, week) {
   return authFetch(`/api/children/${childId}/stats?week=${week}`)
 }
+
+export async function createSummary(childId, week) {
+  const data = await authFetch(`/api/children/${childId}/summaries`, {
+    method: 'POST',
+    body: { week },
+  })
+  return data.summary
+}
+
+export async function sendSummaryFeedback(summaryId, feedback) {
+  const data = await authFetch(`/api/summaries/${summaryId}/feedback`, {
+    method: 'POST',
+    body: { feedback },
+  })
+  return data.feedback
+}

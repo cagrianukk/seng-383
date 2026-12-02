@@ -85,4 +85,24 @@ describe('StatsPanel', () => {
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Bu çocuğa erişim yetkiniz yok')
   })
+
+  test('AI özeti seçili hafta için istenir, hafta değişince eski özet kalkar (FR-M8-01)', async () => {
+    api.createSummary.mockResolvedValue({
+      id: 7,
+      text: 'Haftanın özeti.',
+      readerRole: 'parent',
+      weekStart: '2026-11-16',
+      sources: [],
+    })
+    render(<StatsPanel />)
+    await screen.findByText('%67')
+
+    fireEvent.click(screen.getByRole('button', { name: 'Özet oluştur' }))
+    expect(await screen.findByText('Haftanın özeti.')).toBeInTheDocument()
+    expect(api.createSummary).toHaveBeenCalledWith(1, '2026-11-16')
+
+    fireEvent.click(screen.getByRole('button', { name: /Sonraki hafta/ }))
+    expect(screen.queryByText('Haftanın özeti.')).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Özet oluştur' })).toBeInTheDocument()
+  })
 })
