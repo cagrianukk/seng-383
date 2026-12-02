@@ -106,7 +106,7 @@ Status on 2026-11-15, the day before the mid-term evaluation (Monday 16 November
 
 ## PMP-4. Progress Review: v0.2
 
-> Draft as of 2026-11-29 (middle of Sprint 3). Updated, with the board screenshot, when `v0.2` is tagged at the end of Week 10.
+Status on 2026-12-02 (Week 10), when `v0.2` was tagged on `main`. SRS and SDD get their final review and the "Final" mark in TRI-47 by the end of Week 10.
 
 **Jira board screenshot:** *(to be added: `docs/img/pmp4-board.png`)*  
 
@@ -114,15 +114,19 @@ Status on 2026-11-15, the day before the mid-term evaluation (Monday 16 November
 |---|---|---|
 | M4 – Tasks | Flow 2 end-to-end test (TRI-36) | Done |
 | M5 – Specialist entries | Entries API and page (TRI-37, TRI-38) | Done |
-| M6 – Documents | Documents API and page (TRI-39, TRI-40) | In progress (in review) |
+| M6 – Documents | Documents API and page (TRI-39, TRI-40) | Done |
 | M7 – Weekly statistics | Stats API and panel (TRI-41, TRI-42) | Done |
-| M8 – Role-based AI summary | aiClient with mock mode (TRI-43), summary API (TRI-44), summary card (TRI-45), Flow 3 end-to-end test (TRI-46) | In progress (backend approved; card and Flow 3 test not started) |
-| PMP-4 | SRS and SDD final (TRI-47), this review and release v0.2 (TRI-48) | In progress |
+| M8 – Role-based AI summary | aiClient with mock mode (TRI-43), summary API (TRI-44), summary card (TRI-45), Flow 3 end-to-end test (TRI-46) | Done |
+| PMP-4 | SRS and SDD final (TRI-47), this review and release v0.2 (TRI-48) | In progress (SRS and SDD final review open) |
+
+End-to-end tests in CI: Flow 1 (linking specialists), Flow 2 (task assignment, completion and weekly rate) and Flow 3 (AI summary), two tests each.
 
 **Changes to the plan (if any):**
 - Sprint 2 was closed two days late and Sprint 3 started one day late, both on 2026-11-24; Sprint 3 still ends on 2026-12-06.
-- The AI summary card (TRI-45) moves from Furkan to Cem, so that M8's backend (Furkan) and frontend (Cem) can be built in parallel. The Flow 3 end-to-end test (TRI-46) is done by Çağrı, who set up the Playwright tests.
-- The Summary API response shape is fixed in TRI-44 up front, so that the card and the Flow 3 test can start before the API is merged.
+- The AI summary card (TRI-45) moved from Furkan to Cem, so that M8's backend (Furkan) and frontend (Cem) were built in parallel. The Flow 3 end-to-end test (TRI-46) was done by Çağrı, who set up the Playwright tests.
+- The Summary API response shape was fixed in TRI-44 up front, so the card and the Flow 3 test could start before the API was merged.
+- The AI summary card sits under the weekly statistics page (`/stats`) instead of a page of its own, so it uses the child and week already selected there.
+- The final SRS and SDD check (TRI-47) moved to Cem, the retrospective (TRI-55) to Furkan and the peer review follow-up (TRI-56) to Cem, so that the coordination work is shared.
 
 ---
 
