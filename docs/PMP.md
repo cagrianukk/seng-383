@@ -108,7 +108,8 @@ Status on 2026-11-15, the day before the mid-term evaluation (Monday 16 November
 
 Status on 2026-12-02 (Week 10), when `v0.2` was tagged on `main`. SRS and SDD get their final review and the "Final" mark in TRI-47 by the end of Week 10.
 
-**Jira board screenshot:** *(to be added: `docs/img/pmp4-board.png`)*  
+**Jira board screenshot:** Sprint 3 on 2026-12-02, after v0.2 (11 stories done; SRS/SDD final check and this review still open)  
+![Jira board, Sprint 3](img/pmp4-board.png)
 
 | Epic | Planned for this point | Status (Done / In progress / Not started) |
 |---|---|---|
