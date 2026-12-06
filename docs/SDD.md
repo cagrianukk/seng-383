@@ -257,14 +257,14 @@ sequenceDiagram
 
 | Screen | Image | Module |
 |---|---|---|
-| Login | `docs/img/login.png` (to be added) | M1 |
-| Parent – weekly statistics with the AI summary card (`/stats`) | `docs/img/parent-dashboard.png` (to be added) | M7, M8 |
-| Weekly schedule (`/schedule`, read-only for the child) | `docs/img/weekly-schedule.png` (to be added) | M3 |
-| Parent – linked specialists | `docs/img/parent-specialists.png` (to be added) | M2 |
-| Parent – documents | `docs/img/parent-documents.png` (to be added) | M6 |
-| Specialist – child profile and new entry | `docs/img/specialist-entry.png` (to be added) | M2, M5, M8 |
-| Specialist – assigning and tracking tasks | `docs/img/specialist-tasks.png` (to be added) | M4 |
-| Child – my tasks | `docs/img/child-tasks.png` (to be added) | M1, M3, M4 |
+| Login | ![Login screen](img/login.png) | M1 |
+| Parent – weekly statistics with the AI summary card (`/stats`) | ![Parent weekly statistics with AI summary](img/parent-dashboard.png) | M7, M8 |
+| Weekly schedule (`/schedule`, read-only for the child) | ![Weekly schedule](img/weekly-schedule.png) | M3 |
+| Parent – linked specialists (`/specialists`) | ![Parent linked specialists](img/parent-specialists.png) | M2 |
+| Parent – documents (`/documents`) | ![Parent documents](img/parent-documents.png) | M6 |
+| Specialist – entries (`/entries`): add and edit observation notes | ![Specialist entries](img/specialist-entry.png) | M5 |
+| Specialist – assigning and tracking tasks (`/tasks`) | ![Specialist tasks](img/specialist-tasks.png) | M4 |
+| Child – my tasks (`/my-tasks`) | ![Child my tasks](img/child-tasks.png) | M1, M4 |
 
 ---
 
@@ -276,3 +276,4 @@ sequenceDiagram
 | 2026-11-24 | Module table updated to the implemented components with status; frontend pages and access table added; stats response documented (TRI-47) | Çağrı Anuk |
 | 2026-11-29 | M5 and M8 documented as implemented: `/entries` page, entries and summary API request and response details, AI module section (modes, prompts, record filtering, sources, feedback), `SUMMARY_SOURCE.title` (TRI-47) | Furkan Akyol |
 | 2026-12-06 | Final version (TRI-47): M3, M4 and M6 API rows with request and response details; M6 marked done with `/documents` in the pages table; place of the AI summary card on `/stats`; `DOCUMENT.stored_name` and `DOCUMENT.size`; file uploads in the technology stack; architecture text matches the code (no repository layer); UI table matches the real pages | Cem Çiftçi |
+| 2026-12-06 | User interface screenshots added for all eight screens, taken from the running app with the seed data (TRI-47) | Çağrı Anuk |
