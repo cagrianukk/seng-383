@@ -85,6 +85,21 @@ The end-to-end tests start the backend and frontend themselves with a separate t
 
 CI runs these on every pull request and on every push to `main`. The AI module always runs in mock mode in tests and CI (`AI_MODE=mock`).
 
+### End-to-end coverage of M1–M8
+
+Every module has at least one end-to-end test in `e2e/tests/` that runs in CI.
+
+| Module | End-to-end test | What it checks |
+|---|---|---|
+| M1 – Login and roles | `m1-login-roles.spec.js` | Wrong password, menu per role, log out, session ends on 401 |
+| M2 – Linking specialists | `flow1-link-specialist.spec.js` (Flow 1) | Parent links and unlinks a specialist; access ends after unlinking |
+| M3 – Weekly schedule | `m3-weekly-schedule.spec.js` | Event on the right day, previous/next week, read-only for the child |
+| M4 – Tasks | `flow2-task-assignment.spec.js` (Flow 2) | Specialist assigns, child marks done, specialist sees "Tamamlandı" |
+| M5 – Specialist entries | `m5-entries.spec.js` | Specialist adds and edits an entry, parent reads it, child has no access |
+| M6 – Documents | `m6-documents.spec.js` | Upload, list, download, wrong type rejected, child has no access |
+| M7 – Weekly statistics | `flow2-task-assignment.spec.js` (Flow 2) | The weekly completion rate counts the new task |
+| M8 – Role-based AI summary | `flow3-ai-summary.spec.js` (Flow 3) | "AI-generated" label, source records, feedback, 403 for child and unlinked specialist |
+
 ## Workflow
 
 1. Pick a task on the Jira board and move it to **In Progress**.
