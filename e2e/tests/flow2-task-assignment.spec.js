@@ -20,7 +20,7 @@ function todayIso() {
 
 // İstatistik sayfasındaki "(done / assigned görev)" metnini okur.
 async function weeklyCounts(page) {
-  await page.getByRole('link', { name: 'İstatistik' }).click();
+  await page.getByRole('navigation', { name: 'Ana menü' }).getByRole('link', { name: 'İstatistik' }).click();
   const text = await page.getByText(/\(\d+ \/ \d+ görev\)/).textContent();
   const [, done, assigned] = text.match(/\((\d+) \/ (\d+) görev\)/);
   return { done: Number(done), assigned: Number(assigned) };
@@ -36,7 +36,7 @@ test('uzman görev atar, çocuk tamamlar, uzman durumu ve haftalık oranı gör�
   const before = await weeklyCounts(specialistPage);
 
   // Uzman görevi atar; yeni görev "Açık" başlar
-  await specialistPage.getByRole('link', { name: 'Görevler' }).click();
+  await specialistPage.getByRole('navigation', { name: 'Ana menü' }).getByRole('link', { name: 'Görevler' }).click();
   await specialistPage.getByLabel('Başlık').fill(title);
   await specialistPage.getByLabel('Açıklama').fill('Sevdiğin bir hayvanı çiz.');
   await specialistPage.getByLabel('Gelişim alanı').selectOption('motor');
@@ -49,7 +49,7 @@ test('uzman görev atar, çocuk tamamlar, uzman durumu ve haftalık oranı gör�
 
   // Çocuk görevi kendi listesinde görür ve tamamlar
   await login(childPage, 'child@example.com', 'Child123!');
-  await childPage.getByRole('link', { name: 'Görevlerim' }).click();
+  await childPage.getByRole('navigation', { name: 'Ana menü' }).getByRole('link', { name: 'Görevlerim' }).click();
   const childRow = childPage.getByRole('listitem').filter({ hasText: title });
   await childRow.getByRole('button', { name: 'Tamamladım' }).click();
   await expect(childRow).toContainText('Tamamlandı');
@@ -68,8 +68,8 @@ test('uzman görev atar, çocuk tamamlar, uzman durumu ve haftalık oranı gör�
 
 test('çocuk görev atama ve istatistik sayfalarını göremez', async ({ page }) => {
   await login(page, 'child@example.com', 'Child123!');
-  await expect(page.getByRole('link', { name: 'Görevler', exact: true })).toHaveCount(0);
-  await expect(page.getByRole('link', { name: 'İstatistik' })).toHaveCount(0);
+  await expect(page.getByRole('navigation', { name: 'Ana menü' }).getByRole('link', { name: 'Görevler', exact: true })).toHaveCount(0);
+  await expect(page.getByRole('navigation', { name: 'Ana menü' }).getByRole('link', { name: 'İstatistik' })).toHaveCount(0);
 
   await page.goto('/stats');
   await expect(page.getByRole('heading', { name: /Hoş geldin/ })).toBeVisible();

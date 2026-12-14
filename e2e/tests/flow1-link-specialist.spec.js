@@ -17,12 +17,12 @@ test('veli uzmanı bağlar, uzman çocuğu görür, bağ kaldırılınca göreme
 
   // Öğretmen başta hiçbir çocuğa bağlı değil
   await login(teacherPage, 'teacher@example.com', 'Teacher123!');
-  await teacherPage.getByRole('link', { name: 'Çocuklarım' }).click();
+  await teacherPage.getByRole('navigation', { name: 'Ana menü' }).getByRole('link', { name: 'Çocuklarım' }).click();
   await expect(teacherPage.getByText('Henüz size bağlı bir çocuk yok.')).toBeVisible();
 
   // Veli uzmanlar sayfasına gider; kayıtlı olmayan e-posta hata verir
   await login(parentPage, 'parent@example.com', 'Parent123!');
-  await parentPage.getByRole('link', { name: 'Uzmanlar' }).click();
+  await parentPage.getByRole('navigation', { name: 'Ana menü' }).getByRole('link', { name: 'Uzmanlar' }).click();
   await expect(parentPage.getByRole('heading', { name: 'Bağlı uzmanlar' })).toBeVisible();
 
   await parentPage.getByLabel('Uzmanın e-postası').fill('yok@example.com');
@@ -52,7 +52,7 @@ test('veli uzmanı bağlar, uzman çocuğu görür, bağ kaldırılınca göreme
 
 test('çocuk hesabı uzmanlar sayfasını göremez (FR-M1-03)', async ({ page }) => {
   await login(page, 'child@example.com', 'Child123!');
-  await expect(page.getByRole('link', { name: 'Uzmanlar' })).toHaveCount(0);
+  await expect(page.getByRole('navigation', { name: 'Ana menü' }).getByRole('link', { name: 'Uzmanlar' })).toHaveCount(0);
 
   await page.goto('/specialists');
   await expect(page.getByRole('heading', { name: /Hoş geldin/ })).toBeVisible();

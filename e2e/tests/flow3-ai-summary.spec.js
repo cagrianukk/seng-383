@@ -20,7 +20,7 @@ async function apiToken(request, email, password) {
 
 test('veli haftalık AI özetini ister; etiketli, kaynaklı ve geri bildirim alıyor', async ({ page }) => {
   await login(page, 'parent@example.com', 'Parent123!');
-  await page.getByRole('link', { name: 'İstatistik' }).click();
+  await page.getByRole('navigation', { name: 'Ana menü' }).getByRole('link', { name: 'İstatistik' }).click();
 
   await page.getByRole('button', { name: 'Özet oluştur' }).click();
 
@@ -44,7 +44,7 @@ test('veli haftalık AI özetini ister; etiketli, kaynaklı ve geri bildirim al�
 test('çocuk ve bağlı olmayan uzman özet alamaz (FR-M8-05)', async ({ page, request }) => {
   // Çocuğun menüsünde özet sayfası yok
   await login(page, 'child@example.com', 'Child123!');
-  await expect(page.getByRole('link', { name: 'İstatistik' })).toHaveCount(0);
+  await expect(page.getByRole('navigation', { name: 'Ana menü' }).getByRole('link', { name: 'İstatistik' })).toHaveCount(0);
 
   // API düzeyinde: çocuk ve bağlı olmayan öğretmen 403 alır
   const parent = await apiToken(request, 'parent@example.com', 'Parent123!');
