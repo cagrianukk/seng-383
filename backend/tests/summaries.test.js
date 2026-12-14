@@ -60,11 +60,11 @@ describe('POST /api/children/:childId/summaries', () => {
     expect(summary.readerRole).toBe('parent');
     expect(summary.weekStart).toBe(dayOfThisWeek(0));
     expect(Array.isArray(summary.sources)).toBe(true);
-    expect(summary.weekStart).toMatch(/^\\d{4}-\\d{2}-\\d{2}$/);
+    expect(summary.weekStart).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     const entrySources = summary.sources.filter((source) => source.recordType === 'entry');
     expect(entrySources).toHaveLength(DEMO_ENTRIES.length);
     for (const source of entrySources) {
-      expect(source.title).toMatch(/^Uzman notu: \\d{2}\\.\\d{2}\\.\\d{4}$/);
+      expect(source.title).toMatch(/^Uzman notu: \d{2}\.\d{2}\.\d{4}$/);
     }
     for (const source of summary.sources) {
       expect(Object.keys(source).sort()).toEqual(['recordId', 'recordType', 'title']);
