@@ -163,7 +163,7 @@ export default function DocumentsPage() {
         </>
       )}
 
-      <h2>Yüklenen dokümanlar</h2>
+      {childId !== null && <h2>Yüklenen dokümanlar</h2>}
       {documents === null ? null : documents.length === 0 ? (
         <p className="muted">Henüz doküman yok.</p>
       ) : (

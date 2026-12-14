@@ -59,6 +59,16 @@ describe('DocumentsPage', () => {
     expect(api.getDocuments).toHaveBeenCalledWith(1)
   })
 
+  test('çocuk kaydı yoksa yükleme formu ve liste başlığı gösterilmez', async () => {
+    api.getChildren.mockResolvedValue([])
+    render(<DocumentsPage />)
+
+    expect(await screen.findByText('Henüz bir çocuk kaydı yok.')).toBeInTheDocument()
+    expect(screen.queryByText('Doküman yükle')).not.toBeInTheDocument()
+    expect(screen.queryByText('Yüklenen dokümanlar')).not.toBeInTheDocument()
+    expect(api.getDocuments).not.toHaveBeenCalled()
+  })
+
   test('doküman yoksa boş mesajı gösterir', async () => {
     api.getDocuments.mockResolvedValue([])
     render(<DocumentsPage />)
