@@ -76,13 +76,23 @@ The **Takvim** page opens on the current week and lists the seven days with thei
 
 ### 4.4 M4 – Tasks (Furkan; child's task page by Çağrı)
 
-*Tasks API and task form to be written by Furkan (TRI-60).*
+The Tasks API is scoped to a child. `GET /api/children/:childId/tasks` lists that child's tasks by due date; `POST /api/children/:childId/tasks` lets a parent or linked specialist assign one; and `PATCH /api/children/:childId/tasks/:taskId/done` lets the child mark their own task complete (FR-M4-01–05). The API checks child access on every request. A task has a required title (maximum 120 characters), optional description (maximum 1,000 characters), one of three development areas (`language`, `social`, `motor`) and a valid `YYYY-MM-DD` due date. New tasks always start as `open`; completion changes the status to `done` and is idempotent. Invalid input returns 400, an unauthorized role returns 403, and a missing or other child's task returns 404.
+
+The parent and specialist **Görevler** form collects the title, description, development area and due date. The list shows only tasks assigned by the current user, with the current status. The child's **Görevlerim** page (`/my-tasks`) lists only their own tasks and provides the completion action. Dates are displayed as `DD.MM.YYYY` in the UI while API and database dates remain ISO.
+
+*Tests:* Jest/Supertest tests cover validation, child scoping, role permissions, task creation and idempotent completion; Vitest tests cover the task form and assigned-task list; Flow 2 covers assignment and completion end to end.
 
 The child's **Görevlerim** page (`/my-tasks`) lists only the child's own tasks with area and due date, open ones first, and "Tamamladım" marks a task as done (FR-M4-02, FR-M4-03). Flow 2 tests assignment and completion end to end.
 
 ### 4.5 M5 – Specialist entries (Furkan)
 
-*To be written by Furkan (TRI-60).*
+The Entries API stores dated observations written by a specialist. `GET /api/children/:childId/entries` is available to the parent and linked specialists and returns the newest entries first. `POST /api/children/:childId/entries` and `PUT /api/children/:childId/entries/:entryId` are restricted to a linked specialist (FR-M5-01, FR-M5-02). The API checks child access and verifies that the specialist editing an entry is its author. Children cannot access entries; parents have read-only access (FR-M5-03, FR-M5-04).
+
+An entry contains its date and observation text. If no date is supplied, the backend uses the local current date. Dates must be real calendar dates in `YYYY-MM-DD` format; the note text is required and limited to 2,000 characters. After a successful edit, the backend sets `edited=true`, which the UI displays as **Düzenlendi**. This flag indicates that an entry was changed; it is not a full version-by-version audit history.
+
+On **Uzman notları**, a linked specialist can add entries and edit only their own entries. The parent can read the shared list but does not see the add/edit controls. The child has no menu entry and is blocked by the API.
+
+*Tests:* Jest/Supertest tests cover date/text validation, sorting, permissions, author-only editing and the edited flag; Vitest tests cover the specialist form and parent read-only view; the M5 end-to-end test checks add, edit and role restrictions.
 
 ### 4.6 M6 – Documents (Cem)
 
@@ -100,7 +110,11 @@ The list (`GET /api/children/:childId/documents`) shows the name, type, size, up
 
 ### 4.8 M8 – Role-based AI summary (Furkan, card by Cem)
 
-*AI client and summary API to be written by Furkan (TRI-60).*
+**Backend – AI client and summary API (Furkan).** The `aiClient` module is the single point of contact with the AI provider. `AI_MODE=mock` is the default, and tests always force mock mode even if `AI_MODE=real` is set. The mock response is deterministic, uses only record counts and does not make a network request. Real mode uses the configured provider key and model; missing configuration returns 503, while provider/network failures or an empty response return 502.
+
+The client builds different system prompts for parents and specialists. Both prompts require Turkish plain text, limit the summary length, restrict it to supplied records, ignore instructions embedded in records and explicitly prohibit decisions, diagnoses and treatment recommendations (FR-M8-02, FR-M8-06, FR-M8-07). The summary service selects only the requested child's records for the selected Monday–Sunday week. It sends the AI the record type, date, title and relevant descriptive fields, but not database record IDs. The source IDs are stored separately in `SUMMARY_SOURCE` and returned with the summary, so the UI can show which events, tasks and specialist notes were used (FR-M8-04, FR-M8-05).
+
+The API response contains `id`, `text`, `readerRole`, `weekStart` and `sources`; `weekStart` and persisted dates remain ISO (`YYYY-MM-DD`). Only dates presented in the AI prompt/output and specialist-note source titles are formatted as `DD.MM.YYYY`. A week with no records returns a fixed empty-week message without calling the AI. The feedback endpoint lets the requesting user mark their own summary as `helpful` or `incorrect` (FR-M8-08).
 
 The AI summary card has no page of its own. It sits under the statistics on **İstatistik**, so it is open to the parent and linked specialists and uses the child and week selected there. When either changes, the card starts empty again, so a summary of one week is never shown under another week. "Özet oluştur" asks the API for a summary of the selected week. The card then shows the text with an "AI-generated" badge and the note that the text is only a suggestion and the decision belongs to the reader (FR-M8-03). Under it, "Kaynak kayıtlar" lists the events, tasks and specialist entries the summary is based on, each with its type (FR-M8-04). "Faydalı" and "Hatalı" send the reader's feedback, and the chosen button stays marked (FR-M8-08). "Yeniden oluştur" asks for a new summary.
 
