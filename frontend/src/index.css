@@ -230,8 +230,43 @@ button.secondary {
 }
 
 .day h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
   margin: 16px 0 4px;
   font-size: 1rem;
+}
+
+.day.today h3 {
+  color: #2563eb;
+}
+
+.badge.today-badge {
+  padding: 0 8px;
+  font-size: 0.75rem;
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.week-today {
+  flex-basis: 100%;
+}
+
+@media (max-width: 480px) {
+  .week-nav strong {
+    order: -1;
+    flex-basis: 100%;
+    text-align: center;
+  }
+
+  .week-nav button {
+    flex: 1;
+  }
+
+  .week-nav .week-today {
+    flex-basis: 100%;
+  }
 }
 
 .day p {

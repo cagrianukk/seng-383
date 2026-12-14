@@ -49,6 +49,12 @@ export default function WeeklyView({ user }) {
     setError('')
   }
 
+  function goToThisWeek() {
+    setWeek(thisWeek)
+    setEvents(null)
+    setError('')
+  }
+
   async function handleCreate(event) {
     await createEvent(childId, event)
     const eventWeek = mondayOf(event.startsAt.slice(0, 10))
@@ -61,11 +67,13 @@ export default function WeeklyView({ user }) {
   }
 
   const canEdit = user.role === 'parent' || user.role === 'specialist'
+  const todayIso = today()
+  const thisWeek = mondayOf(todayIso)
 
   const days = DAY_NAMES.map((name, index) => {
     const date = addDays(week, index)
     const dayEvents = (events || []).filter((e) => e.startsAt.slice(0, 10) === date)
-    return { name, date, events: dayEvents }
+    return { name, date, events: dayEvents, isToday: date === todayIso }
   })
 
   return (
@@ -87,17 +95,24 @@ export default function WeeklyView({ user }) {
         </>
       )}
 
-      <div className="week-nav">
-        <button type="button" className="secondary" onClick={() => changeWeek(-7)}>
-          ← Önceki hafta
-        </button>
-        <strong>
-          {formatDate(week)} – {formatDate(addDays(week, 6))}
-        </strong>
-        <button type="button" className="secondary" onClick={() => changeWeek(7)}>
-          Sonraki hafta →
-        </button>
-      </div>
+      {childId !== null && (
+        <div className="week-nav">
+          <button type="button" className="secondary" onClick={() => changeWeek(-7)}>
+            ← Önceki hafta
+          </button>
+          <strong>
+            {formatDate(week)} – {formatDate(addDays(week, 6))}
+          </strong>
+          <button type="button" className="secondary" onClick={() => changeWeek(7)}>
+            Sonraki hafta →
+          </button>
+          {week !== thisWeek && (
+            <button type="button" className="secondary week-today" onClick={goToThisWeek}>
+              Bu haftaya dön
+            </button>
+          )}
+        </div>
+      )}
 
       {error && (
         <p className="error" role="alert">
@@ -109,9 +124,10 @@ export default function WeeklyView({ user }) {
         <p className="muted">Bu hafta etkinlik yok.</p>
       ) : (
         days.map((day) => (
-          <div key={day.date} className="day">
+          <div key={day.date} className={day.isToday ? 'day today' : 'day'}>
             <h3>
               {day.name} <span className="muted small">{formatDate(day.date)}</span>
+              {day.isToday && <span className="badge today-badge">Bugün</span>}
             </h3>
             {day.events.length === 0 ? (
               <p className="muted small">—</p>
