@@ -20,7 +20,7 @@ test('veli PDF yükler, listede görür; bağlı uzman indirir (FR-M6-01, -03, -
   const specialistPage = await (await browser.newContext()).newPage();
 
   await login(parentPage, 'parent@example.com', 'Parent123!');
-  await parentPage.getByRole('link', { name: 'Dokümanlar' }).click();
+  await parentPage.getByRole('navigation', { name: 'Ana menü' }).getByRole('link', { name: 'Dokümanlar' }).click();
   await parentPage
     .getByLabel('Dosya (PDF, PNG veya JPEG, en fazla 5 MB)')
     .setInputFiles({ name: fileName, mimeType: 'application/pdf', buffer: PDF });
@@ -33,7 +33,7 @@ test('veli PDF yükler, listede görür; bağlı uzman indirir (FR-M6-01, -03, -
 
   // Bağlı uzman aynı dokümanı görür ve indirir
   await login(specialistPage, 'specialist@example.com', 'Specialist123!');
-  await specialistPage.getByRole('link', { name: 'Dokümanlar' }).click();
+  await specialistPage.getByRole('navigation', { name: 'Ana menü' }).getByRole('link', { name: 'Dokümanlar' }).click();
   const specialistRow = specialistPage.getByRole('listitem').filter({ hasText: fileName });
   const downloadPromise = specialistPage.waitForEvent('download');
   await specialistRow.getByRole('button', { name: 'İndir' }).click();
@@ -43,7 +43,7 @@ test('veli PDF yükler, listede görür; bağlı uzman indirir (FR-M6-01, -03, -
 
 test('PDF, PNG veya JPEG olmayan dosya reddedilir (FR-M6-02)', async ({ page }) => {
   await login(page, 'parent@example.com', 'Parent123!');
-  await page.getByRole('link', { name: 'Dokümanlar' }).click();
+  await page.getByRole('navigation', { name: 'Ana menü' }).getByRole('link', { name: 'Dokümanlar' }).click();
   const input = page.getByLabel('Dosya (PDF, PNG veya JPEG, en fazla 5 MB)');
 
   // Uzantısı yanlış dosya
@@ -60,7 +60,7 @@ test('PDF, PNG veya JPEG olmayan dosya reddedilir (FR-M6-02)', async ({ page }) 
 
 test('çocuk dokümanlara erişemez (FR-M6-05)', async ({ page, request }) => {
   await login(page, 'child@example.com', 'Child123!');
-  await expect(page.getByRole('link', { name: 'Dokümanlar' })).toHaveCount(0);
+  await expect(page.getByRole('navigation', { name: 'Ana menü' }).getByRole('link', { name: 'Dokümanlar' })).toHaveCount(0);
   await page.goto('/documents');
   await expect(page.getByRole('heading', { name: /Hoş geldin/ })).toBeVisible();
 

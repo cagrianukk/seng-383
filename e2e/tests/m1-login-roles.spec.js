@@ -51,7 +51,7 @@ test('geçersiz token ile istek 401 alınca oturum kapanır ve mesaj gösterilir
 
   // Süresi dolmuş/bozuk bir token'ı taklit et; sayfa içi gezinme bir API isteği tetikler.
   await page.evaluate(() => localStorage.setItem('token', 'gecersiz-token'));
-  await page.getByRole('link', { name: 'Uzmanlar' }).click();
+  await page.getByRole('navigation', { name: 'Ana menü' }).getByRole('link', { name: 'Uzmanlar' }).click();
 
   await expect(page.getByRole('status')).toContainText('Oturumunuzun süresi doldu');
   await expect(page.getByRole('button', { name: 'Giriş yap' })).toBeVisible();
