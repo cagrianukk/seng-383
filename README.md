@@ -93,7 +93,7 @@ Each module has an end-to-end test in `e2e/tests/` that runs in CI. Rows marked 
 |---|---|---|
 | M1 – Login and roles | `m1-login-roles.spec.js` | Wrong password, menu per role, log out, session ends on 401 |
 | M2 – Linking specialists | `flow1-link-specialist.spec.js` (Flow 1) | Parent links and unlinks a specialist; access ends after unlinking |
-| M3 – Weekly schedule | `m3-weekly-schedule.spec.js` (*in progress*, TRI-49) | Event on the right day, previous/next week, read-only for the child |
+| M3 – Weekly schedule | `m3-weekly-schedule.spec.js` | Event on the right day and time, previous/next week, jump to the week of a new event, read-only for the child (no form, 403 from the API) |
 | M4 – Tasks | `flow2-task-assignment.spec.js` (Flow 2) | Specialist assigns, child marks done, specialist sees "Tamamlandı" |
 | M5 – Specialist entries | `m5-entries.spec.js` | Specialist adds and edits an entry, parent reads it, child has no access |
 | M6 – Documents | `m6-documents.spec.js` | Upload, list, download, wrong type rejected, child has no access |
