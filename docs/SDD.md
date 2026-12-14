@@ -277,3 +277,4 @@ sequenceDiagram
 | 2026-11-29 | M5 and M8 documented as implemented: `/entries` page, entries and summary API request and response details, AI module section (modes, prompts, record filtering, sources, feedback), `SUMMARY_SOURCE.title` (TRI-47) | Furkan Akyol |
 | 2026-12-06 | Final version (TRI-47): M3, M4 and M6 API rows with request and response details; M6 marked done with `/documents` in the pages table; place of the AI summary card on `/stats`; `DOCUMENT.stored_name` and `DOCUMENT.size`; file uploads in the technology stack; architecture text matches the code (no repository layer); UI table matches the real pages | Cem Çiftçi |
 | 2026-12-06 | User interface screenshots added for all eight screens, taken from the running app with the seed data (TRI-47) | Çağrı Anuk |
+| 2026-12-14 | Weekly schedule screenshot updated with the "Bugün" mark of TRI-59; the top menu wraps on phone-width screens | Çağrı Anuk |
