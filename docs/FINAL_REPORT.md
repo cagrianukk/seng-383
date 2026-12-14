@@ -68,7 +68,11 @@ The parent enters a specialist's e-mail and type (teacher, psychologist, doctor,
 
 ### 4.3 M3 – Weekly schedule (Cem)
 
-*To be written by Cem (TRI-61).*
+`GET /api/children/:childId/events?week=` returns the child's events for the week that starts on the given Monday, sorted by start time; without `week` the current week is used (FR-M3-02). `POST /api/children/:childId/events` adds an event with a title of at most 120 characters and a start in the form `YYYY-MM-DDTHH:MM`. A missing title or an invalid date or time gets 400 (FR-M3-06). The parent and linked specialists can add events; the child can only read them and gets 403 from the API (FR-M3-01, FR-M3-05). A week runs from Monday to Sunday. The backend function `weekRange` computes the week and is shared with the statistics and the AI summary, so all three count the same days. Dates are calculated in UTC, so a daylight saving change does not move an event to another day.
+
+The **Takvim** page opens on the current week and lists the seven days with their dates. Each event appears under its day with its time. "← Önceki hafta" and "Sonraki hafta →" change the week. "Bu haftaya dön" brings the user back to the current week, and today's day is marked "Bugün". An empty week shows "Bu hafta etkinlik yok." instead of an error (FR-M3-07). The parent and the specialist see the "Etkinlik ekle" form under the list. When an event is added to another week, the page moves to that week so the new event is visible at once. The child sees the same list without the form (FR-M3-03).
+
+*Tests:* API tests for listing by week, week boundaries, sorting, validation and access for every role; Vitest tests for the weekly view (right day and time, week buttons, today's mark, form only for the parent and the specialist); and the M3 end-to-end test (event on the right day, previous/next week, moving to the week of a new event, read-only view for the child and 403 from the API).
 
 ### 4.4 M4 – Tasks (Furkan; child's task page by Çağrı)
 
@@ -82,7 +86,11 @@ The child's **Görevlerim** page (`/my-tasks`) lists only the child's own tasks 
 
 ### 4.6 M6 – Documents (Cem)
 
-*To be written by Cem (TRI-61).*
+The parent and linked specialists upload files on **Dokümanlar** (`POST /api/children/:childId/documents`). Only PDF, PNG and JPEG files of at most 5 MB are accepted (FR-M6-01). The backend checks the type in two ways: the declared type of the file and its first bytes (the file signature). A text file renamed to `.pdf` is therefore also rejected with 400 (FR-M6-02), and a file over 5 MB gets 413 (FR-M6-06). Each file is stored on disk under a random UUID name, outside the database, so a user-chosen name cannot overwrite another file. The original name, type, size, uploader and date go into the `DOCUMENT` table. Turkish characters in file names are kept.
+
+The list (`GET /api/children/:childId/documents`) shows the name, type, size, uploader and date of each document, newest first (FR-M6-03). "İndir" downloads a document through `GET /api/children/:childId/documents/:documentId/download` (FR-M6-04). A plain link cannot send the JWT, so the frontend fetches the file with the token and saves it from the browser. All document endpoints are limited to the parent and linked specialists. The child has no menu item and gets 403 from the API (FR-M6-05).
+
+*Tests:* API tests for allowed and rejected types, the file signature check, the size limit (a rejected file is not left on disk), Turkish file names, sorting, downloads and access for every role; Vitest tests for the page (list, checks in the browser before upload, error messages, download); and the M6 end-to-end test (upload, list, download by a linked specialist, wrong type rejected, child without access).
 
 ### 4.7 M7 – Weekly statistics (Çağrı)
 
@@ -92,7 +100,11 @@ The child's **Görevlerim** page (`/my-tasks`) lists only the child's own tasks 
 
 ### 4.8 M8 – Role-based AI summary (Furkan, card by Cem)
 
-*To be written by Furkan (backend) and Cem (card) (TRI-60, TRI-61).*
+*AI client and summary API to be written by Furkan (TRI-60).*
+
+The AI summary card has no page of its own. It sits under the statistics on **İstatistik**, so it is open to the parent and linked specialists and uses the child and week selected there. When either changes, the card starts empty again, so a summary of one week is never shown under another week. "Özet oluştur" asks the API for a summary of the selected week. The card then shows the text with an "AI-generated" badge and the note that the text is only a suggestion and the decision belongs to the reader (FR-M8-03). Under it, "Kaynak kayıtlar" lists the events, tasks and specialist entries the summary is based on, each with its type (FR-M8-04). "Faydalı" and "Hatalı" send the reader's feedback, and the chosen button stays marked (FR-M8-08). "Yeniden oluştur" asks for a new summary.
+
+*Tests:* Vitest tests for the card (badge, sources, empty sources, feedback, a new summary resetting the feedback, error messages), a statistics page test checking that the card resets when the week changes, and Flow 3 end to end.
 
 ## 5. Testing and continuous integration
 
