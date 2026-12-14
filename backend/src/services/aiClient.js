@@ -54,14 +54,14 @@ function assertRole(role) {
 // Veritabanındaki ISO tarihleri koru; yalnızca AI metni/prompt için Türkçe gösterim üret.
 function formatTurkishDate(value) {
   if (typeof value !== 'string') return value;
-  const match = value.match(/^(\\d{4})-(\\d{2})-(\\d{2})(.*)$/);
+  const match = value.match(/^(\d{4})-(\d{2})-(\d{2})(.*)$/);
   if (!match) return value;
   const suffix = match[4].replace(/^T/, ' ');
   return `${match[3]}.${match[2]}.${match[1]}${suffix}`;
 }
 
 function formatDatesInText(value) {
-  return value.replace(/\\b(\\d{4})-(\\d{2})-(\\d{2})\\b/g, '$3.$2.$1');
+  return value.replace(/\b(\d{4})-(\d{2})-(\d{2})\b/g, '$3.$2.$1');
 }
 
 // records: [{ type: 'event' | 'task' | 'entry', date, title, text?, area?, status? }]
