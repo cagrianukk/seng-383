@@ -93,7 +93,8 @@ body {
 
 .app-header nav {
   display: flex;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 8px 16px;
 }
 
 .app-header nav a {
@@ -346,4 +347,20 @@ button.secondary {
   align-items: center;
   gap: 8px;
   margin-top: 16px;
+}
+
+/* Telefon genişliğinde menü bağlantıları alt satıra geçer, kullanıcı ve Çıkış en altta tam satır olur. */
+@media (max-width: 480px) {
+  .app-header {
+    padding: 12px 16px;
+  }
+
+  .app-header nav {
+    gap: 8px 14px;
+  }
+
+  .app-user {
+    width: 100%;
+    justify-content: space-between;
+  }
 }
