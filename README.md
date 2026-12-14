@@ -87,7 +87,7 @@ CI runs these on every pull request and on every push to `main`. The AI module a
 
 ### End-to-end coverage of M1–M8
 
-Each module has an end-to-end test in `e2e/tests/` that runs in CI. Rows marked *in progress* are added in Sprint 4 by the story named there.
+Each module has an end-to-end test in `e2e/tests/` that runs in CI (19 tests in all).
 
 | Module | End-to-end test | What it checks |
 |---|---|---|

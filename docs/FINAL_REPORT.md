@@ -111,8 +111,8 @@ The AI summary card has no page of its own. It sits under the statistics on **İ
 | Level | Tool | Tests (14 December) |
 |---|---|---|
 | Backend API | Jest + Supertest | 231 |
-| Frontend | Vitest + Testing Library | 94 |
-| End to end | Playwright | 13 (Flow 1, Flow 2, Flow 3, M1, M6; M3 and M5 in Sprint 4) |
+| Frontend | Vitest + Testing Library | 98 |
+| End to end | Playwright | 19 (Flow 1, Flow 2, Flow 3, M1, M3, M5, M6) |
 
 GitHub Actions runs all three levels on every pull request and on every push to `main`; the AI runs in mock mode, so CI never calls a real AI service. The end-to-end tests start the backend and frontend themselves with a fresh database and the seed data. The README maps every module M1–M8 to its end-to-end test.
 
