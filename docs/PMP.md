@@ -155,6 +155,7 @@ End-to-end tests in CI at `v1.0` (2026-12-15): Flow 1 (M2), Flow 2 (M4, M7), Flo
 - The M3 and M5 end-to-end tests, the defect fixes (TRI-58, TRI-59) and the report sections were merged on 14–15 December, so `v1.0` was tagged on 2026-12-15, one day earlier than planned.
 - The final peer review has no form from the instructor yet; Cem (TRI-56) follows it up and it is completed when the instructor shares it.
 - AI summaries now show dates as `DD.MM.YYYY`; API and database dates stay ISO (TRI-58).
+- The demo video (TRI-62) is recorded after the final evaluation, so that feedback from 21 December can be included. Sprint 4 was extended from 20 December to 3 January 2027 to cover the video and the final report.
 
 ---
 
