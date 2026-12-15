@@ -27,6 +27,8 @@ test('veli haftalık AI özetini ister; etiketli, kaynaklı ve geri bildirim al�
   const card = page.getByRole('region', { name: 'Haftalık AI özeti' });
   await expect(card.getByText('AI-generated')).toBeVisible();
   await expect(card.getByText(/yapay zekâ tarafından üretilmiş bir öneridir/)).toBeVisible();
+  await expect(card).toContainText(/\d{2}\.\d{2}\.\d{4} haftasında/);
+  await expect(card).not.toContainText(/\d{4}-\d{2}-\d{2}/);
 
   // Kaynaklar: seed bu haftaya etkinlik, görev ve uzman notu ekler; üç tür de listelenir.
   const sources = card.getByRole('list', { name: 'Kaynak kayıtlar' }).getByRole('listitem');
@@ -34,6 +36,7 @@ test('veli haftalık AI özetini ister; etiketli, kaynaklı ve geri bildirim al�
   await expect(sources.filter({ hasText: 'Etkinlik' }).first()).toBeVisible();
   await expect(sources.filter({ hasText: 'Görev' }).first()).toBeVisible();
   await expect(sources.filter({ hasText: 'Uzman notu' }).first()).toBeVisible();
+  await expect(sources.filter({ hasText: /Uzman notu: \d{2}\.\d{2}\.\d{4}/ }).first()).toBeVisible();
 
   // Geri bildirim (FR-M8-08)
   await card.getByRole('button', { name: 'Faydalı' }).click();

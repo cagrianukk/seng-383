@@ -73,7 +73,7 @@ const RECORD_LOADERS = {
         type: 'entry',
         id: r.id,
         date: r.entry_date,
-        title: `Uzman notu: ${r.entry_date}`,
+        title: `Uzman notu: ${aiClient.formatTurkishDate(r.entry_date)}`,
         text: r.text,
       }));
   },

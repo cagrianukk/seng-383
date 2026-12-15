@@ -51,10 +51,23 @@ function assertRole(role) {
   }
 }
 
+// Veritabanındaki ISO tarihleri koru; yalnızca AI metni/prompt için Türkçe gösterim üret.
+function formatTurkishDate(value) {
+  if (typeof value !== 'string') return value;
+  const match = value.match(/^(\d{4})-(\d{2})-(\d{2})(.*)$/);
+  if (!match) return value;
+  const suffix = match[4].replace(/^T/, ' ');
+  return `${match[3]}.${match[2]}.${match[1]}${suffix}`;
+}
+
+function formatDatesInText(value) {
+  return value.replace(/\b(\d{4})-(\d{2})-(\d{2})\b/g, '$3.$2.$1');
+}
+
 // records: [{ type: 'event' | 'task' | 'entry', date, title, text?, area?, status? }]
 // Sadece istek yapan kullanıcının görebildiği kayıtlar verilmelidir (FR-M8-05); bu modül süzme yapmaz.
 function describeRecord(record) {
-  const parts = [`- [${RECORD_LABELS[record.type] || record.type}] ${record.date} — ${record.title}`];
+  const parts = [`- [${RECORD_LABELS[record.type] || record.type}] ${formatTurkishDate(record.date)} — ${record.title}`];
   const details = [];
   if (record.area) details.push(`alan: ${record.area}`);
   if (record.status) details.push(`durum: ${record.status}`);
@@ -69,7 +82,7 @@ function buildPrompt(role, weekStart, records) {
   return {
     system: SYSTEM_PROMPTS[role],
     user: [
-      `Hafta başlangıcı (pazartesi): ${weekStart}`,
+      `Hafta başlangıcı (pazartesi): ${formatTurkishDate(weekStart)}`,
       'Kayıtlar:',
       '<kayitlar>',
       ...lines,
@@ -92,7 +105,7 @@ function mockSummary(role, weekStart, records) {
   const done = tasks.filter((t) => t.status === 'done').length;
 
   const counts =
-    `${weekStart} haftasında ${events} etkinlik, ${tasks.length} görev (${done} tamamlandı) ` +
+    `${formatTurkishDate(weekStart)} haftasında ${events} etkinlik, ${tasks.length} görev (${done} tamamlandı) ` +
     `ve ${entries} uzman notu kaydedildi.`;
 
   if (role === 'parent') {
@@ -143,7 +156,7 @@ async function callRealApi({ env, fetchImpl }, system, user) {
   if (!text) {
     throw new AiError(502, 'AI hizmetinden boş cevap geldi');
   }
-  return text;
+  return formatDatesInText(text);
 }
 
 // env ve fetchImpl dışarıdan verilebilir; testler gerçek ortama dokunmadan gerçek modu böyle dener.
@@ -175,6 +188,7 @@ module.exports = {
   resolveMode,
   buildPrompt,
   mockSummary,
+  formatTurkishDate,
   createAiClient,
   generateSummary,
 };

@@ -70,7 +70,9 @@ describe('prompt şablonları (FR-M8-02, FR-M8-06)', () => {
     expect(parent.system).toBe(SYSTEM_PROMPTS.parent);
     expect(specialist.system).toBe(SYSTEM_PROMPTS.specialist);
     for (const { user } of [parent, specialist]) {
-      expect(user).toContain(WEEK);
+      expect(user).not.toContain(WEEK);
+      expect(user).toContain('07.01.2030');
+      expect(user).toContain('07.01.2030 10:00');
       expect(user).toContain('Psikolog seansı');
       expect(user).toContain('10 dakika kitap oku');
       expect(user).toContain('Göz teması kurdu.');
@@ -98,6 +100,8 @@ describe('mock modu', () => {
 
   test('kayıt sayılarını yansıtır', () => {
     const text = mockSummary('parent', WEEK, RECORDS);
+    expect(text).toContain('07.01.2030 haftasında');
+    expect(text).not.toContain(WEEK);
     expect(text).toContain('1 etkinlik');
     expect(text).toContain('2 görev (1 tamamlandı)');
     expect(text).toContain('1 uzman notu');
@@ -139,6 +143,14 @@ describe('real modu (fetch taklit edilir)', () => {
 
     const text = await client.generateSummary({ role: 'parent', weekStart: WEEK, records: RECORDS });
     expect(text).toBe('Hafta sakin geçti.');
+
+    const datedFetch = jest.fn().mockResolvedValue(
+      okResponse({ content: [{ type: 'text', text: '2030-01-07 haftası tamamlandı.' }] })
+    );
+    const datedClient = createAiClient({ env: realEnv, fetchImpl: datedFetch });
+    await expect(
+      datedClient.generateSummary({ role: 'parent', weekStart: WEEK, records: RECORDS })
+    ).resolves.toBe('07.01.2030 haftası tamamlandı.');
 
     expect(fetchImpl).toHaveBeenCalledTimes(1);
     const [url, init] = fetchImpl.mock.calls[0];

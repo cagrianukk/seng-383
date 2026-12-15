@@ -157,5 +157,33 @@ End-to-end tests in CI on 2026-12-14: Flow 1 (M2), Flow 2 (M4, M7), Flow 3 (M8),
 
 ## PMP-6. Retrospective
 
-- What worked well in using Jira:
-- What we would do differently:
+The team collected feedback from all three developers for the final evaluation. The points below summarize the practices to keep and the changes to make in a future project.
+
+### Furkan Akyol
+
+**What worked well**
+- Defining the API contract in advance, distributing tasks based on it, and progressing step by step helped the team work in a coordinated way.
+
+**What we would do differently**
+- Avoid leaving tasks until the last day. Work should be completed and reviewed continuously throughout each sprint.
+
+### Çağrı Anuk
+
+**What worked well**
+- Giving every task its own Jira story, Git branch, and pull request using the `TRI-xx` naming convention made ownership and progress transparent in both Jira and GitHub.
+- Running backend, frontend, and end-to-end tests in CI for every pull request helped catch conflicts and defects before merging and kept the main branch stable.
+- Agreeing on API contracts in advance, including response shapes for the Tasks and Summary APIs, allowed frontend and backend work to proceed in parallel.
+
+**What we would do differently**
+- Avoid leaving work until the last day. M3/M4 work accumulated near the mid-term deadline and Sprint 4 work accumulated in the final week; smaller pull requests should be opened and reviewed more frequently.
+- Close and start sprints in Jira on time so the board always shows the correct active sprint.
+
+### Cem Çiftçi
+
+**What worked well**
+- Having each epic owner review the SRS requirements for their module before coding began clarified details such as the Monday week start, task development areas and the 5 MB document limit early.
+- Setting up a walking skeleton first gave everyone the same foundation and allowed all team members to contribute to backend and frontend work.
+
+**What we would do differently**
+- Everyone should set up and run the project locally during the first week by following the README; the Windows `better-sqlite3` setup issue was discovered only when implementation began.
+- Mark dependencies between Jira tasks using the **Blocked by** relationship and prioritize prerequisite work. M3 could not start until specialist linking and the database tables were ready.
