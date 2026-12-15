@@ -133,25 +133,28 @@ End-to-end tests in CI: Flow 1 (linking specialists), Flow 2 (task assignment, c
 
 ## PMP-5. Progress Review: Final (v1.0)
 
-> First version, 2026-12-14 (start of Week 12; course schedule PMP-6). Updated with the board screenshot when `v1.0` is tagged.
+> Final version, 2026-12-15 (Week 12), written when `v1.0` was tagged. First version 2026-12-14.
 
-**Jira board screenshot:** *(to be added: `docs/img/pmp5-board.png`)*  
+![Jira board, Sprint 4](img/pmp5-board.png)
 
 | Epic | Planned for this point (Sprint 4) | Status (Done / In progress / Not started) |
 |---|---|---|
 | M1 – Login and roles | End-to-end test (TRI-52), defect fixes and home page overview (TRI-53) | Done |
-| M3 – Weekly schedule | End-to-end test (TRI-49), defect fixes (TRI-59) | Not started |
-| M5 – Specialist entries | End-to-end test (TRI-50), defect fixes (TRI-58) | Not started |
+| M3 – Weekly schedule | End-to-end test (TRI-49), defect fixes (TRI-59) | Done |
+| M5 – Specialist entries | End-to-end test (TRI-50), defect fixes (TRI-58) | Done |
 | M6 – Documents | End-to-end test (TRI-51) | Done |
-| PMP-5 | This review and release v1.0 (TRI-54) | In progress |
-| PMP-6 | Retrospective (TRI-55) | Not started |
-| Final report and demo | Report sections (TRI-57, TRI-60, TRI-61), demo video recorded by all three (TRI-62), final peer review (TRI-56) | Not started |
+| PMP-5 | This review and release v1.0 (TRI-54) | Done (`v1.0` tagged on 2026-12-15) |
+| PMP-6 | Retrospective (TRI-55) | Done |
+| Final report and demo | Report sections (TRI-57, TRI-60, TRI-61), demo video recorded by all three (TRI-62), final peer review (TRI-56) | In progress: all report sections written; the conclusion, demo video and peer review remain |
 
-End-to-end tests in CI on 2026-12-14: Flow 1 (M2), Flow 2 (M4, M7), Flow 3 (M8), M1 and M6, 13 tests in all; M3 and M5 follow with TRI-49 and TRI-50.
+End-to-end tests in CI at `v1.0` (2026-12-15): Flow 1 (M2), Flow 2 (M4, M7), Flow 3 (M8), M1, M3, M5 and M6, 19 tests in all. Every module M1–M8 has an end-to-end test.
 
 **Changes to the plan (if any):**
 - Sprint 4 started on 2026-12-07 as planned. No pull requests were opened in Week 11 (7–13 December), so the M3 and M5 end-to-end tests and the defect fixes for M3–M6 and M8 move into Week 12, before `v1.0`.
 - The home page now lists each role's pages with a short description (TRI-53); the end-to-end tests click menu links inside the main navigation because of it.
+- The M3 and M5 end-to-end tests, the defect fixes (TRI-58, TRI-59) and the report sections were merged on 14–15 December, so `v1.0` was tagged on 2026-12-15, one day earlier than planned.
+- The final peer review has no form from the instructor yet; Cem (TRI-56) follows it up and it is completed when the instructor shares it.
+- AI summaries now show dates as `DD.MM.YYYY`; API and database dates stay ISO (TRI-58).
 
 ---
 
