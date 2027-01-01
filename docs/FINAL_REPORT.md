@@ -118,11 +118,13 @@ The AI summary card has no page of its own. It sits under the statistics on **İ
 
 ## 5. Testing and continuous integration
 
-| Level | Tool | Tests (`v1.0`) |
-|---|---|---|
-| Backend API | Jest + Supertest | 231 |
-| Frontend | Vitest + Testing Library | 98 |
-| End to end | Playwright | 19 (Flow 1, Flow 2, Flow 3, M1, M3, M5, M6) |
+| Level | Tool | Tests (`v1.0`) | Branch coverage |
+|---|---|---|---|
+| Backend API | Jest + Supertest | 231 | 87.7% |
+| Frontend | Vitest + Testing Library | 98 | 82.3% |
+| End to end | Playwright | 19 (Flow 1, Flow 2, Flow 3, M1, M3, M5, M6) | not measured |
+
+Branch coverage was measured locally on 1 January 2027 over all files in `src/`; the target for `v1.0` is 60%. CI runs the tests but does not check coverage.
 
 GitHub Actions runs all three levels on every pull request and on every push to `main`; the AI runs in mock mode, so CI never calls a real AI service. The end-to-end tests start the backend and frontend themselves with a fresh database and the seed data. The README maps every module M1–M8 to its end-to-end test.
 
@@ -140,7 +142,15 @@ GitHub Actions runs all three levels on every pull request and on every push to 
 | Cem Çiftçi | Frontend skeleton and login page; M3 weekly schedule; M6 documents; AI summary card; SRS/SDD final review |
 | Furkan Akyol | Backend skeleton and login; M4 tasks API and form; M5 specialist entries; M8 AI client and summary API; PMP-6 retrospective |
 
-## 8. Conclusion
+## 8. Use of AI tools
+
+- **Çağrı Anuk** used Claude Code (Anthropic) throughout the project: writing and testing code, reviewing and merging pull requests, writing the project documents and this report, keeping Jira up to date, and preparing the demo script.
+- **Furkan Akyol** used Claude Code for the modules in their part (M4, M5, M8), as noted in their pull requests.
+- **Cem Çiftçi** used Claude (Anthropic) as an assistant during the project.
+
+AI-assisted code went through the same pull requests and CI checks as all other code. Each member is responsible for the modules listed under their name in section 7.
+
+## 9. Conclusion
 
 TriCore `v1.0` covers all eight planned modules. A parent, a linked specialist and a child can work on the same week: events, tasks, observation entries and documents are kept in one place, the statistics show how the week went, and the AI summary gives a short overview with its source records. Access rules are enforced in the API for every role, and every module has an end-to-end test that runs in CI.
 
@@ -148,4 +158,4 @@ TriCore `v1.0` covers all eight planned modules. A parent, a linked specialist a
 
 **What we would do differently.** Work piled up before the mid-term and again in the last week of Sprint 4; we would open smaller pull requests earlier and spread the work over the sprint. We would also set up the project on every computer in the first week, because a `better-sqlite3` problem on Windows appeared only when coding started, and mark dependencies between Jira tasks. The full retrospective is in [PMP.md](PMP.md).
 
-**Limits and next steps.** The demo, the tests and CI use the mock mode of the AI module, which writes a fixed text from record counts; the real mode calls the Claude API and needs an API key. Before real use, the quality of real summaries should be evaluated together with specialists. The project uses only synthetic data and runs locally with SQLite; real children's data would require a hosted deployment, a data protection review and an account registration flow.
+**Limits and next steps.** The demo, the tests and CI use the mock mode of the AI module, which writes a fixed text from record counts; the real mode calls the Claude API and needs an API key. This differs from the assignment, which names the Gemini API or GitHub Models; the provider is used only in `aiClient`, so changing it affects that one module and its tests. Before real use, the quality of real summaries should be evaluated together with specialists. The project uses only synthetic data and runs locally with SQLite; real children's data would require a hosted deployment, a data protection review and an account registration flow.
