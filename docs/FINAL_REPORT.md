@@ -4,10 +4,8 @@
 **Team:** TriCore (Section 1, Group 2) – Çağrı Anuk (contact person), Cem Çiftçi, Furkan Akyol  
 **Repository:** https://github.com/cagrianukk/seng-383  
 **Jira:** https://tricore-seng383.atlassian.net/jira/software/projects/TRI/boards/3  
-**Demo video:** *(link added by TRI-62)*  
-**Release:** `v1.0` *(tagged in Week 12)*
-
-> Status: draft. Sections marked *To be written* are filled by the person named there; Çağrı puts the report together.
+**Demo video:** https://youtu.be/Npd55mXB7r8  
+**Release:** [`v1.0`](https://github.com/cagrianukk/seng-383/releases/tag/v1.0) (15 December 2026)
 
 ---
 
@@ -78,11 +76,9 @@ The **Takvim** page opens on the current week and lists the seven days with thei
 
 The Tasks API is scoped to a child. `GET /api/children/:childId/tasks` lists that child's tasks by due date; `POST /api/children/:childId/tasks` lets a parent or linked specialist assign one; and `PATCH /api/children/:childId/tasks/:taskId/done` lets the child mark their own task complete (FR-M4-01–05). The API checks child access on every request. A task has a required title (maximum 120 characters), optional description (maximum 1,000 characters), one of three development areas (`language`, `social`, `motor`) and a valid `YYYY-MM-DD` due date. New tasks always start as `open`; completion changes the status to `done` and is idempotent. Invalid input returns 400, an unauthorized role returns 403, and a missing or other child's task returns 404.
 
-The parent and specialist **Görevler** form collects the title, description, development area and due date. The list shows only tasks assigned by the current user, with the current status. The child's **Görevlerim** page (`/my-tasks`) lists only their own tasks and provides the completion action. Dates are displayed as `DD.MM.YYYY` in the UI while API and database dates remain ISO.
+The parent and specialist **Görevler** form collects the title, description, development area and due date. The list shows only tasks assigned by the current user, with the current status. The child's **Görevlerim** page (`/my-tasks`) lists only the child's own tasks with area and due date, open ones first, and "Tamamladım" marks a task as done (FR-M4-02, FR-M4-03). Dates are displayed as `DD.MM.YYYY` in the UI while API and database dates remain ISO.
 
 *Tests:* Jest/Supertest tests cover validation, child scoping, role permissions, task creation and idempotent completion; Vitest tests cover the task form and assigned-task list; Flow 2 covers assignment and completion end to end.
-
-The child's **Görevlerim** page (`/my-tasks`) lists only the child's own tasks with area and due date, open ones first, and "Tamamladım" marks a task as done (FR-M4-02, FR-M4-03). Flow 2 tests assignment and completion end to end.
 
 ### 4.5 M5 – Specialist entries (Furkan)
 
@@ -122,7 +118,7 @@ The AI summary card has no page of its own. It sits under the statistics on **İ
 
 ## 5. Testing and continuous integration
 
-| Level | Tool | Tests (14 December) |
+| Level | Tool | Tests (`v1.0`) |
 |---|---|---|
 | Backend API | Jest + Supertest | 231 |
 | Frontend | Vitest + Testing Library | 98 |
@@ -132,8 +128,8 @@ GitHub Actions runs all three levels on every pull request and on every push to 
 
 ## 6. Project management
 
-- **Jira:** one epic per module (M1–M8) and per PMP section, stories per task, four two-week sprints (Sprint 1: walking skeleton; Sprint 2: M1–M4 and `v0.1`; Sprint 3: M5–M8 and `v0.2`; Sprint 4: tests, fixes and `v1.0`).
-- **GitHub:** one branch per story named after its Jira key (`TRI-41-stats-api`), pull requests reviewed by a teammate and merged only with green CI; releases tagged on `main`.
+- **Jira:** one epic per module (M1–M8) and per PMP section, stories per task, four sprints (Sprint 1: walking skeleton; Sprint 2: M1–M4 and `v0.1`; Sprint 3: M5–M8 and `v0.2`; Sprint 4: tests, fixes and `v1.0`, extended to 3 January for the demo video and this report).
+- **GitHub:** one branch per story named after its Jira key (`TRI-41-stats-api`), merged through pull requests with green CI, 20 of the first 51 with an approving review from a teammate; releases tagged on `main`.
 - **PMP:** [PMP.md](PMP.md) holds the plan and a progress review per release, with Jira board screenshots.
 
 ## 7. Team contributions
@@ -146,4 +142,10 @@ GitHub Actions runs all three levels on every pull request and on every push to 
 
 ## 8. Conclusion
 
-*To be completed after the final evaluation, with the main points of the PMP-6 retrospective.*
+TriCore `v1.0` covers all eight planned modules. A parent, a linked specialist and a child can work on the same week: events, tasks, observation entries and documents are kept in one place, the statistics show how the week went, and the AI summary gives a short overview with its source records. Access rules are enforced in the API for every role, and every module has an end-to-end test that runs in CI.
+
+**What worked well.** The walking skeleton gave all three of us the same base early. Agreeing on the API contracts before coding let backend and frontend work go on in parallel. One Jira story, branch and pull request per task made it clear who was doing what, and running the tests on every pull request caught conflicts and defects before they reached `main`.
+
+**What we would do differently.** Work piled up before the mid-term and again in the last week of Sprint 4; we would open smaller pull requests earlier and spread the work over the sprint. We would also set up the project on every computer in the first week, because a `better-sqlite3` problem on Windows appeared only when coding started, and mark dependencies between Jira tasks. The full retrospective is in [PMP.md](PMP.md).
+
+**Limits and next steps.** The demo, the tests and CI use the mock mode of the AI module, which writes a fixed text from record counts; the real mode calls the Claude API and needs an API key. Before real use, the quality of real summaries should be evaluated together with specialists. The project uses only synthetic data and runs locally with SQLite; real children's data would require a hosted deployment, a data protection review and an account registration flow.
